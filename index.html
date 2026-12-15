@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Storms of Sid — Independent AI Film Studio</title>
+    <meta
+      name="description"
+      content="Explore Storms of Sid, an independent AI filmmaking studio bringing the human stories of Indian mythology to life through cinematic realism and animation."
+    />
+    <meta name="theme-color" content="#081214" />
+    <meta property="og:title" content="Storms of Sid — Independent AI Film Studio" />
+    <meta
+      property="og:description"
+      content="Ancient stories. Human emotions. Explore the cinema, craft and vision of Storms of Sid."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/media/river.webp" />
+    <link rel="icon" type="image/svg+xml" href="/sun.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Storms of Sid",
+        "description": "Independent AI film studio exploring Indian mythology through cinema and animation."
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 32 24">
+        <path d="M2 12h27m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.3" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 20 20">
+        <path fill="currentColor" d="M5 2.8Q5 1.5 6.2 2.2L18 9.4Q19 10 18 10.6L6.2 17.8Q5 18.5 5 17.2Z" />
+      </symbol>
+    </svg>
+    <a href="#studio" class="skip">Skip opening scene</a>
+    <header>
+      <a class="brand" href="#arrival" aria-label="Storms of Sid home">
+        <img src="/sun.svg" width="54" height="49" alt="" />
+        <span>Storms<small>of Sid</small></span>
+      </a>
+      <div class="tools">
+        <button id="sound" class="label" aria-pressed="false" aria-label="Ambient sound">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Sound off</span>
+        </button>
+        <button id="open-menu" class="label" aria-haspopup="dialog" aria-controls="menu">
+          Menu<span class="bars"></span>
+        </button>
+      </div>
+      <div id="progress"></div>
+    </header>
+    <main>
+      <noscript
+        ><p>Enable JavaScript for the film player, interactive scenes and studio contact form.</p></noscript
+      >
+      <section id="arrival" aria-label="Opening scenes" aria-roledescription="carousel">
+        <div class="backdrop" id="scenes">
+          <img
+            src="/media/river.webp"
+            fetchpriority="high"
+            class="active"
+            alt="A woman in a crimson sari looks across a river toward a mountain city at dawn."
+          />
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Independent AI Film Studio</p>
+          <h1 aria-live="polite">Ancient stories.<br /><em>Human emotions.</em></h1>
+          <button class="reel label" data-reel="showreel" aria-haspopup="dialog">
+            <span class="disc"
+              ><svg aria-hidden="true"><use href="#play" /></svg
+            ></span>
+            Watch showreel <span class="duration">00:30</span>
+          </button>
+        </div>
+        <div class="base">
+          <a class="scroll label" href="#studio"
+            ><svg class="down" aria-hidden="true"><use href="#arrow" /></svg>Scroll to explore</a
+          >
+          <div class="controls">
+            <span class="index"><b>01</b><span class="line"></span>03</span>
+            <button class="circle" aria-label="Previous scene" data-scene="-1">
+              <svg class="left"><use href="#arrow" /></svg>
+            </button>
+            <button class="circle" aria-label="Next scene" data-scene="1">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="studio" aria-labelledby="studio-title">
+        <div class="sticky">
+          <div class="backdrop" id="studies">
+            <img
+              class="active"
+              loading="lazy"
+              src="/media/eye.webp"
+              srcset="/media/eye-sm.webp 800w, /media/eye.webp 1254w"
+              alt="A tear forms under a woman's eye in a shaft of sunlight."
+            />
+            <img
+              loading="lazy"
+              src="/media/flame.webp"
+              srcset="/media/flame-sm.webp 800w, /media/flame.webp 1254w"
+              alt="Two generations steady the same lamp."
+            />
+            <img
+              loading="lazy"
+              src="/media/oath.webp"
+              srcset="/media/oath-sm.webp 800w, /media/oath.webp 1254w"
+              alt="A man in the rain grips a thread around his wrist."
+            />
+          </div>
+          <div class="copy">
+            <p class="eyebrow">02 &nbsp; / &nbsp; The studio</p>
+            <h2 id="studio-title">Beyond the<br /><em>artificial.</em></h2>
+            <p>
+              Storms of Sid is an independent AI film studio. We build a performance one small gesture at a
+              time. A held gaze. A hand resting on another. A promise remembered in the rain.
+            </p>
+            <div class="study-tabs" aria-label="Performance studies" role="group">
+              <button aria-pressed="true">Gaze</button><button aria-pressed="false">Touch</button
+              ><button aria-pressed="false">Gesture</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vision" aria-labelledby="vision-title">
+        <div class="backdrop">
+          <img
+            loading="lazy"
+            src="/media/brothers.webp"
+            srcset="/media/brothers-sm.webp 800w, /media/brothers.webp 1254w"
+            alt="Two brothers at the threshold of a palace above the clouds."
+          />
+        </div>
+        <div class="copy">
+          <p class="eyebrow">03 &nbsp; / &nbsp; Our vision</p>
+          <h2 id="vision-title">What does duty<br />cost <em>a brother?</em></h2>
+          <p>
+            In the Ramayana, Bharata carries Rama’s sandals home and places them on the throne. Imagine the
+            weight of that walk. These are the moments in Indian mythology we want to bring to the screen.
+          </p>
+          <a class="text-link label" href="#films"
+            >Explore the films <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+
+      <section id="craft" aria-labelledby="craft-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 &nbsp; / &nbsp; The craft</p>
+            <h2 id="craft-title">Making <em>worlds.</em></h2>
+          </div>
+          <p>
+            Follow the red sari from the water’s edge into the clouds. Slide between a cinematic frame and its
+            anime interpretation.
+          </p>
+        </div>
+        <div class="compare">
+          <img
+            loading="lazy"
+            src="/media/sky.webp"
+            srcset="/media/sky-sm.webp 800w, /media/sky.webp 1254w"
+            alt="An illustrated woman in a red sari above the clouds."
+          />
+          <img
+            loading="lazy"
+            src="/media/river.webp"
+            srcset="/media/river-sm.webp 800w, /media/river.webp 1672w"
+            alt="A realistic riverbank at sunrise."
+          />
+          <span class="label">Cinema</span><span class="label">Anime</span>
+          <div class="split"><span>‹ &nbsp; ›</span></div>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="49"
+            aria-label="Percentage of cinematic realism versus anime"
+          />
+        </div>
+      </section>
+
+      <section id="films" aria-labelledby="films-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">05 &nbsp; / &nbsp; Concept studies</p>
+            <h2 id="films-title">Film <em>archive.</em></h2>
+          </div>
+          <p>
+            These imagined films are early visual studies. Open each one to see the story, stills and a short
+            concept reel.
+          </p>
+        </div>
+        <div id="film-list">
+          <button data-film="river" aria-haspopup="dialog">
+            <span>01</span>The River Remembers<svg><use href="#arrow" /></svg>
+          </button>
+          <button data-film="brothers" aria-haspopup="dialog">
+            <span>02</span>A Brother’s Vow<svg><use href="#arrow" /></svg>
+          </button>
+          <button data-film="sky" aria-haspopup="dialog">
+            <span>03</span>Beyond the Monsoon<svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="founder" aria-labelledby="founder-title">
+        <figure>
+          <img
+            loading="lazy"
+            src="/media/projector.webp"
+            srcset="/media/projector-sm.webp 800w, /media/projector.webp 1254w"
+            sizes="(max-width:800px) 100vw, 47vw"
+            alt="An illustrative scene of a filmmaker watching a river on screen."
+          />
+          <figcaption class="label">Screening room &nbsp; / &nbsp; Concept still</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">06 &nbsp; / &nbsp; The founder</p>
+          <h2 id="founder-title">Behind<br /><em>the lens.</em></h2>
+          <p>
+            For the filmmaker behind Storms of Sid, the heart of an epic is often a private moment. What does
+            a mother see when everyone else sees a king?
+          </p>
+          <p>
+            The ambition is to give those quiet questions a place on the big screen, using AI to explore new
+            ways of telling India’s oldest stories.
+          </p>
+          <a class="text-link label" href="#collaborate"
+            >Work with the studio <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+
+      <section id="collaborate" aria-labelledby="invite-title">
+        <div>
+          <p class="eyebrow">07 &nbsp; / &nbsp; The invitation</p>
+          <h2 id="invite-title">Join the<br /><em>story.</em></h2>
+          <p id="invitation"></p>
+          <a class="text-link label" href="#investment"
+            >Investment inquiries <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <form id="contact" method="post" action="/api/inquiries">
+          <label>I'm interested in<select required name="interest"></select></label>
+          <label>Your name<input name="name" autocomplete="name" required maxlength="100" /></label>
+          <label
+            >How can we reach you?<input
+              name="reply"
+              placeholder="Social handle, phone or portfolio link"
+              required
+              maxlength="200"
+          /></label>
+          <label>Your message<textarea required name="message" maxlength="2500" rows="3"></textarea></label>
+          <p class="fine">
+            The studio stores your details privately to respond to your inquiry.
+            <button class="under" type="button" data-legal>Privacy details</button>
+          </p>
+          <button class="text-link label" type="submit">
+            Send inquiry <svg><use href="#arrow" /></svg>
+          </button>
+          <p id="feedback" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer id="final">
+      <img
+        loading="lazy"
+        src="/media/memory.webp"
+        srcset="/media/memory-sm.webp 800w, /media/memory.webp 1122w"
+        alt="An entire city glows in the reflection of an empty shore."
+      />
+      <div>
+        <p class="eyebrow">08 &nbsp; / &nbsp; The final frame</p>
+        <h2>What will the river<br /><em>remember?</em></h2>
+        <a class="text-link label" href="#contact"
+          >Contact the studio <svg><use href="#arrow" /></svg
+        ></a>
+      </div>
+      <nav aria-label="Closing credits">
+        <span>© Storms of Sid</span>
+        <a href="#studio">Studio</a><a href="#films">Films</a><a href="#collaborate">Collaborate</a>
+        <button data-legal>Privacy &amp; credits</button><a href="#arrival">Back to top ↑</a>
+      </nav>
+    </footer>
+
+    <dialog id="menu" aria-label="Chapter menu">
+      <button class="close" aria-label="Close menu" autofocus></button>
+      <p class="eyebrow">Storms of Sid &nbsp; / &nbsp; Chapters</p>
+      <nav aria-label="Main chapters">
+        <a href="#arrival">Arrival</a><a href="#studio">Studio</a> <a href="#vision">Artistic vision</a
+        ><a href="#craft">The craft</a> <a href="#films">Films</a><a href="#founder">Founder</a>
+        <a href="#collaborate">Collaborate</a><a href="#final">Final frame</a>
+      </nav>
+      <div>
+        <a class="text-link label" href="#investment"
+          >Investment inquiries <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <a class="text-link label" href="#contact"
+          >Contact <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </dialog>
+    <dialog id="film" aria-labelledby="film-title">
+      <button class="close" aria-label="Close film details" autofocus></button>
+      <div class="still">
+        <img alt="" />
+        <div class="controls">
+          <button class="circle" aria-label="Previous still" data-still="-1">
+            <svg class="left"><use href="#arrow" /></svg>
+          </button>
+          <button class="circle" aria-label="Next still" data-still="1">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="details">
+        <p class="eyebrow">Concept only</p>
+        <h2 id="film-title"></h2>
+        <p class="meta"></p>
+        <p class="synopsis"></p>
+        <button class="text-link label" data-reel="">
+          Play concept reel <svg><use href="#play" /></svg>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="player" aria-label="Concept reel">
+      <button class="close" aria-label="Close player" autofocus></button>
+      <p class="label"></p>
+      <video
+        controls
+        playsinline
+        muted
+        preload="none"
+        aria-label="Concept montage of stills with instrumental music"
+      >
+        <track kind="captions" srclang="en" label="English" />
+      </video>
+      <p class="video-status" role="status"></p>
+    </dialog>
+    <dialog id="legal" aria-labelledby="legal-title">
+      <button class="close" aria-label="Close privacy and credits" autofocus></button>
+      <h2 id="legal-title">Privacy &amp; credits</h2>
+      <p>
+        The inquiry form saves your name, reply details, interests and message on the studio server for
+        correspondence. Please leave out sensitive information. To request removal, use General inquiries and
+        identify your original message.
+      </p>
+      <p>
+        The site uses no advertising trackers. All artwork and film proposals here are AI-assisted visual
+        concepts. The reels pair stills with an original instrumental score. The screening room image is
+        illustrative.
+      </p>
+      <p>Typefaces &nbsp;·&nbsp; Cormorant Garamond and Manrope, SIL Open Font License.</p>
+    </dialog>
+  </body>
+</html>
