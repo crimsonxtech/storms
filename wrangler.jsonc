@@ -1,0 +1,13 @@
+{
+  "name": "storms-of-sid",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "storms.crimsonx.tech",
+      "custom_domain": true
+    }
+  ]
+}
