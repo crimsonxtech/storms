@@ -31,6 +31,8 @@ function navigation() {
 
 function arrival() {
   const root = $('#scenes')
+  $('.index .total').textContent = String(scenes.length).padStart(2, '0')
+  $('.line').style.setProperty('--count', scenes.length)
   let current = 0
   function change(step) {
     current = offset(current, step, scenes.length)
@@ -61,7 +63,7 @@ function arrival() {
           ],
           { duration: 650, easing: 'ease-out' },
         )
-      $('.index b').textContent = '0' + (current + 1)
+      $('.index b').textContent = String(current + 1).padStart(2, '0')
       $('.line').style.setProperty('--step', current * 100 + '%')
     }
     img
@@ -147,6 +149,7 @@ function timeline() {
 function archive() {
   const dialog = $('#film')
   const img = $('.still img')
+  const coverWidths = { memory: 1122, brothers: 1254, sky: 1254, hanuman: 1672 }
   let film, index
   function still(step) {
     index = offset(index, step, film.stills.length)
@@ -157,8 +160,13 @@ function archive() {
   all('[data-film]').forEach((btn) => {
     const key = btn.dataset.film
     const cover = new Image()
+    const coverKey = films[key].stills[0][0]
     cover.loading = 'lazy'
-    cover.src = imagePath(films[key].stills[0][0])
+    if (coverWidths[coverKey]) {
+      cover.sizes = '(max-width: 800px) 86vw, (max-aspect-ratio: 1/1) 86vw, 66vw'
+      cover.srcset = `${imagePath(coverKey + '-sm')} 800w, ${imagePath(coverKey)} ${coverWidths[coverKey]}w`
+    }
+    cover.src = imagePath(coverKey)
     cover.alt = ''
     btn.append(cover)
     btn.onclick = () => {

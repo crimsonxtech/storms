@@ -2,6 +2,7 @@ export const scenes = [
   { key: 'river', title: ['Ancient stories.', 'Human emotions.'] },
   { key: 'brothers', title: ['Two brothers.', 'One promise.'] },
   { key: 'sky', title: ['Painted skies.', 'Boundless worlds.'] },
+  { key: 'hanuman', title: ['He saw Ram.', 'He was home.'] },
 ]
 
 export const films = {
@@ -36,6 +37,17 @@ export const films = {
     stills: [
       ['sky', 'A figure in a red sari on a ridge above a city in the clouds.'],
       ['rider', 'A painted rider crosses hills with a long ribbon trailing behind him.'],
+    ],
+  },
+  hanuman: {
+    title: 'When Hanuman Met Ram',
+    meta: 'Ramayana  /  Cinematic realism',
+    synopsis:
+      'Sugriva sends Hanuman to learn the names of two strangers. Then Ram speaks. In the quiet before Hanuman answers, his eyes fill with tears. How can meeting someone for the first time feel so much like coming home?',
+    stills: [
+      ['hanuman', 'A tear falls as Hanuman looks up at Ram for the first time.'],
+      ['grove', 'Ram and Lakshman approach Hanuman in a sunlit grove beside a lake.'],
+      ['devotion', 'Hanuman brings his palms together in greeting.'],
     ],
   },
 }

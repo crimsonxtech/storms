@@ -16,13 +16,15 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/media/river.webp" />
-    <link rel="icon" type="image/svg+xml" href="/sun.svg" />
+    <link rel="icon" type="image/png" sizes="256x256" href="/storms.png" />
     <link rel="stylesheet" href="/src/style.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Storms of Sid",
+        "founder": { "@type": "Person", "name": "Amireddy Siddhartha" },
+        "sameAs": ["https://www.instagram.com/storms.of.sid/"],
         "description": "Independent AI film studio exploring Indian mythology through cinema and animation."
       }
     </script>
@@ -36,11 +38,18 @@
       <symbol id="play" viewBox="0 0 20 20">
         <path fill="currentColor" d="M5 2.8Q5 1.5 6.2 2.2L18 9.4Q19 10 18 10.6L6.2 17.8Q5 18.5 5 17.2Z" />
       </symbol>
+      <symbol id="instagram" viewBox="0 0 24 24">
+        <g stroke="currentColor" fill="none" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="6" />
+          <circle cx="12" cy="12" r="4.6" />
+        </g>
+        <circle cx="18" cy="6" r="1.25" fill="currentColor" />
+      </symbol>
     </svg>
     <a href="#studio" class="skip">Skip opening scene</a>
     <header>
       <a class="brand" href="#arrival" aria-label="Storms of Sid home">
-        <img src="/sun.svg" width="54" height="49" alt="" />
+        <img src="/storms.png" width="54" height="54" alt="" />
         <span>Storms<small>of Sid</small></span>
       </a>
       <div class="tools">
@@ -82,7 +91,7 @@
             ><svg class="down" aria-hidden="true"><use href="#arrow" /></svg>Scroll to explore</a
           >
           <div class="controls">
-            <span class="index"><b>01</b><span class="line"></span>03</span>
+            <span class="index"><b>01</b><span class="line"></span><span class="total"></span></span>
             <button class="circle" aria-label="Previous scene" data-scene="-1">
               <svg class="left"><use href="#arrow" /></svg>
             </button>
@@ -210,6 +219,9 @@
           <button data-film="sky" aria-haspopup="dialog">
             <span>03</span>Beyond the Monsoon<svg><use href="#arrow" /></svg>
           </button>
+          <button data-film="hanuman" aria-haspopup="dialog">
+            <span>04</span>When Hanuman Met Ram<svg><use href="#arrow" /></svg>
+          </button>
         </div>
       </section>
 
@@ -217,19 +229,19 @@
         <figure>
           <img
             loading="lazy"
-            src="/media/projector.webp"
-            srcset="/media/projector-sm.webp 800w, /media/projector.webp 1254w"
+            src="/media/founder.webp"
+            srcset="/media/founder-sm.webp 800w, /media/founder.webp 1122w"
             sizes="(max-width:800px) 100vw, 47vw"
-            alt="An illustrative scene of a filmmaker watching a river on screen."
+            alt="Amireddy Siddhartha sketching a shot in a notebook beside his editing monitor, his profile in shadow."
           />
-          <figcaption class="label">Screening room &nbsp; / &nbsp; Concept still</figcaption>
+          <figcaption class="label">Director’s desk &nbsp; / &nbsp; Concept portrait</figcaption>
         </figure>
         <div>
           <p class="eyebrow">06 &nbsp; / &nbsp; The founder</p>
-          <h2 id="founder-title">Behind<br /><em>the lens.</em></h2>
+          <h2 id="founder-title">Amireddy<br /><em>Siddhartha</em></h2>
           <p>
-            For the filmmaker behind Storms of Sid, the heart of an epic is often a private moment. What does
-            a mother see when everyone else sees a king?
+            For the founder of Storms of Sid, the heart of an epic is often a private moment. What does a
+            mother see when everyone else sees a king?
           </p>
           <p>
             The ambition is to give those quiet questions a place on the big screen, using AI to explore new
@@ -290,25 +302,45 @@
       <nav aria-label="Closing credits">
         <span>© Storms of Sid</span>
         <a href="#studio">Studio</a><a href="#films">Films</a><a href="#collaborate">Collaborate</a>
+        <a
+          class="instagram"
+          href="https://www.instagram.com/storms.of.sid/#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Storms of Sid on Instagram (opens in a new tab)"
+        >
+          <svg aria-hidden="true"><use href="#instagram" /></svg>@storms.of.sid
+        </a>
         <button data-legal>Privacy &amp; credits</button><a href="#arrival">Back to top ↑</a>
       </nav>
     </footer>
 
     <dialog id="menu" aria-label="Chapter menu">
       <button class="close" aria-label="Close menu" autofocus></button>
-      <p class="eyebrow">Storms of Sid &nbsp; / &nbsp; Chapters</p>
+      <p class="label">
+        <img src="/storms.png" width="36" height="36" alt="" />Storms of Sid &nbsp; / &nbsp; Chapters
+      </p>
       <nav aria-label="Main chapters">
         <a href="#arrival">Arrival</a><a href="#studio">Studio</a> <a href="#vision">Artistic vision</a
         ><a href="#craft">The craft</a> <a href="#films">Films</a><a href="#founder">Founder</a>
         <a href="#collaborate">Collaborate</a><a href="#final">Final frame</a>
       </nav>
-      <div>
+      <div class="menu-links">
         <a class="text-link label" href="#investment"
           >Investment inquiries <svg aria-hidden="true"><use href="#arrow" /></svg
         ></a>
         <a class="text-link label" href="#contact"
           >Contact <svg aria-hidden="true"><use href="#arrow" /></svg
         ></a>
+        <a
+          class="instagram"
+          href="https://www.instagram.com/storms.of.sid/#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Storms of Sid on Instagram (opens in a new tab)"
+        >
+          <svg aria-hidden="true"><use href="#instagram" /></svg>@storms.of.sid
+        </a>
       </div>
     </dialog>
     <dialog id="film" aria-labelledby="film-title">
@@ -358,8 +390,8 @@
       </p>
       <p>
         The site uses no advertising trackers. All artwork and film proposals here are AI-assisted visual
-        concepts. The reels pair stills with an original instrumental score. The screening room image is
-        illustrative.
+        concepts. The reels pair stills with an original instrumental score. The founder portrait is an
+        artistic interpretation based on a photograph.
       </p>
       <p>Typefaces &nbsp;·&nbsp; Cormorant Garamond and Manrope, SIL Open Font License.</p>
     </dialog>

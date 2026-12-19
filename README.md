@@ -1,6 +1,6 @@
 # Storms of Sid
 
-An eight-chapter site for an independent AI filmmaking studio. The archive contains fictional story proposals, AI-generated stills and scored concept montages. The screening room image is illustrative. No addresses, social accounts, film releases or client partnerships are claimed.
+An eight-chapter site for Storms of Sid, an independent AI filmmaking studio founded by Amireddy Siddhartha. The archive presents four film concepts through AI-generated stills and scored montages. The founder portrait is an artistic interpretation of a reference photograph. Find the studio on Instagram at [@storms.of.sid](https://www.instagram.com/storms.of.sid/).
 
 ![Opening landscape](public/media/river.webp)
 
@@ -24,7 +24,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-With an existing Chromium installation you can skip the browser download and run `CHROMIUM_PATH=/usr/bin/chromium npm run test:browser`. The browser suite starts a production server on loopback port 4189 (override with TEST_PORT) and uses a disposable inbox. It exercises desktop and reduced-motion phone viewports, all four videos, stills, scenes, keyboard slider controls, navigation, sound, privacy and investment submissions. API tests cover storage, input validation, request limits and rejected reads.
+With an existing Chromium installation you can skip the browser download and run `CHROMIUM_PATH=/usr/bin/chromium npm run test:browser`. The browser suite starts a production server on loopback port 4189 (override with TEST_PORT) and uses a disposable inbox. It exercises desktop and reduced-motion phone viewports, the studio showreel, all four concept reels, stills, scenes, keyboard slider controls, navigation, sound, privacy and investment submissions. API tests cover storage, input validation, request limits and rejected reads.
 
 ## Publish on a Node host
 
@@ -49,6 +49,6 @@ Run `npm run inbox` in a **private server terminal** with the same working direc
 ## Release checks
 
 - Check keyboard focus, Escape, chapter links, swipe navigation, portrait and landscape rotation on real devices. Test Safari, Firefox and Chromium, including reduced motion and disabled WebGL.
-- Verify the three concept pages, captions, video seeking, muted startup and fallback messages. Confirm alt text, legal copy and permission to use replacement films and portraits.
+- Verify all four film dialogs, captions, video seeking, muted startup and fallback messages. Confirm alt text, legal copy and permission to use replacement films and portraits.
 - Test a submission and confirm its presence in the private inbox after restarting the server. Ensure database files are inaccessible over HTTP.
 - Inspect slow-connection loading and actual GPU frame times. Keep posters small, avoid preloading MP4s and use HTTP compression for JS, CSS and HTML. Serve hashed files under /assets/ with long immutable caching. Revalidate unversioned media on updates.

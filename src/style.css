@@ -363,6 +363,9 @@ footer,
 #scenes img[data-key='brothers'] {
   object-position: 82% 48%;
 }
+#scenes img[data-key='hanuman'] {
+  object-position: 86% 36%;
+}
 #scenes img[data-key='sky'] {
   filter: brightness(0.76);
 }
@@ -418,6 +421,24 @@ h1 em {
 .disc svg {
   width: 20px;
 }
+.reel,
+#sound {
+  -webkit-tap-highlight-color: transparent;
+}
+.reel:focus,
+#sound:focus {
+  outline: none;
+  box-shadow: none;
+}
+#sound:focus-visible .wave {
+  background: var(--gold);
+  border-radius: 4px;
+  box-shadow: 0 0 0 6px var(--gold);
+}
+#sound:focus-visible .wave i {
+  background: var(--ink);
+}
+.reel:focus-visible .disc,
 .reel:hover .disc {
   background: var(--gold);
   color: var(--ink);
@@ -489,7 +510,7 @@ h1 em {
 .line::before {
   position: absolute;
   content: '';
-  width: 33.333%;
+  width: calc(100% / var(--count, 1));
   height: 1px;
   background: var(--gold);
   transform: translateX(var(--step, 0%));
@@ -630,6 +651,7 @@ h1 em {
   align-items: center;
   font: 500 clamp(38px, 4vw, 82px) / 1.1 var(--serif);
   letter-spacing: -0.04em;
+  text-wrap: balance;
   padding: 0 3vw;
   min-height: clamp(155px, 14vw, 280px);
   border-bottom: 1px solid var(--hair);
@@ -654,6 +676,9 @@ h1 em {
   transition:
     opacity 0.6s,
     scale 1.2s var(--ease);
+}
+#film-list [data-film='hanuman'] img {
+  object-position: 74% 36%;
 }
 #film-list button:hover img {
   opacity: 1;
@@ -828,7 +853,6 @@ dialog[open] {
 .close::after {
   transform: rotate(-45deg);
 }
-#menu,
 #player {
   max-width: none;
   max-height: none;
@@ -837,23 +861,69 @@ dialog[open] {
   padding: 10svh var(--inset);
 }
 #menu {
-  background:
-    linear-gradient(90deg, #071113 10%, #071113d9 55%, #07111355),
-    url(/media/memory.webp) center/cover;
+  --gutter: clamp(16px, 4vw, 85px);
+  --rim: clamp(10px, 1.5vw, 28px);
+  --padding: clamp(12px, 3dvh, 36px);
+  inset: var(--rim) 0 auto;
+  margin: 0 auto;
+  width: calc(100% - 2 * var(--rim));
+  max-width: none;
+  height: 60dvh;
+  padding: var(--padding) var(--gutter);
+  border: 1px solid rgb(251 224 181 / 0.32);
+  border-radius: 18px;
+  background: linear-gradient(110deg, rgb(7 22 28 / 0.85), rgb(12 22 26 / 0.65));
+  -webkit-backdrop-filter: blur(29px) saturate(115%);
+  backdrop-filter: blur(29px) saturate(115%);
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    0 22px 54px #01060755;
+}
+#menu::backdrop {
+  background: rgb(1 8 11 / 0.32);
+}
+#menu[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: clamp(10px, 2dvh, 28px);
+  animation: menu-in 0.54s var(--ease);
+}
+@keyframes menu-in {
+  from {
+    transform: translateY(calc(-100% - var(--rim)));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+#menu > p {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-right: 44px;
+  min-height: 46px;
+  color: var(--gold);
+}
+#menu .close {
+  right: var(--gutter);
+  top: var(--padding);
+  width: 44px;
+  height: 44px;
 }
 #menu nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  column-gap: 7vw;
   counter-reset: chapter;
-  gap: 1.8svh 5vw;
-  margin: 6svh 0;
 }
 #menu nav a {
   display: flex;
   align-items: center;
-  gap: 2vw;
-  font: 500 min(5.1vw, 9vh) / 1.15 var(--serif);
-  letter-spacing: -0.04em;
+  gap: 1.6vw;
+  min-height: 44px;
+  border-top: 1px solid #ffe7be30;
+  font: 500 clamp(24px, min(3.5vw, 5.7dvh), 70px) / 1.1 var(--serif);
+  letter-spacing: -0.03em;
 }
 #menu nav a::before {
   counter-increment: chapter;
@@ -864,12 +934,38 @@ dialog[open] {
     sans-serif;
   letter-spacing: 0.12em;
 }
-#menu a:hover {
-  transform: translateX(8px);
+#menu nav a:is(:hover, :focus-visible) {
+  color: var(--gold);
+  font-style: italic;
 }
-#menu div {
+.menu-links {
   display: flex;
-  gap: 45px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 3vw;
+}
+.menu-links .text-link {
+  gap: 8px;
+  margin: 0;
+  border-bottom: none;
+}
+.menu-links .text-link svg {
+  width: 19px;
+  transform: rotate(-35deg);
+}
+.instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  font-size: 14px;
+}
+.instagram svg {
+  width: 18px;
+  height: 18px;
+}
+.menu-links .instagram {
+  margin-left: auto;
 }
 .still {
   position: relative;
@@ -1143,7 +1239,9 @@ video {
     gap: 50px;
   }
   #founder img {
-    height: 70vw;
+    height: auto;
+    max-height: 94svh;
+    object-position: center 56%;
   }
   .section-head {
     display: block;
@@ -1186,25 +1284,43 @@ video {
   footer nav a:last-child {
     margin: 0;
   }
+  #scenes img[data-key='hanuman'] {
+    object-position: 87% center;
+  }
   #menu {
-    padding-top: 90px;
+    --gutter: 5vw;
+    --padding: 14px;
+    border-radius: 14px;
+  }
+  #menu > p {
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+  }
+  #menu > p img {
+    width: 28px;
+    height: 28px;
   }
   #menu nav {
-    grid-template-columns: 1fr;
-    gap: 1svh;
-    margin: 4svh 0 2svh;
+    column-gap: 4vw;
   }
   #menu nav a {
-    gap: 20px;
-    min-height: 44px;
-    font-size: clamp(31px, 5svh, 53px);
+    gap: 2vw;
+    font-size: clamp(20px, 5.8vw, 36px);
   }
-  #menu div {
-    gap: 18px;
-    flex-wrap: wrap;
+  #menu nav a::before {
+    font-size: 9px;
   }
-  #menu div a {
-    margin-top: 10px;
+  .menu-links {
+    justify-content: space-between;
+  }
+  .menu-links .text-link {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+  .menu-links .instagram {
+    margin-left: 0;
+    font-size: 13px;
   }
   .close {
     top: 14px;
@@ -1228,6 +1344,26 @@ video {
   }
   .line {
     width: 67px;
+  }
+}
+@media (max-height: 620px) {
+  #menu[open] {
+    --padding: 8px;
+    row-gap: 4px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #menu[open] {
+    --padding: 5px;
+    row-gap: 2px;
+  }
+  #menu nav {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 2vw;
+  }
+  #menu nav a {
+    gap: 1vw;
+    font-size: clamp(16px, 2.7vw, 26px);
   }
 }
 @media (max-height: 630px) and (orientation: landscape) {
@@ -1292,13 +1428,6 @@ video {
   .base {
     bottom: 3svh;
   }
-}
-#menu .text-link svg {
-  width: 19px;
-  transform: rotate(-35deg);
-}
-#menu .text-link {
-  gap: 6px;
 }
 noscript p {
   padding: 100px var(--edge) 0;
