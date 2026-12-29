@@ -2,340 +2,436 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#08090d">
-    <title>Storms of Sid — Coming Soon</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a12">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Storms of Sid | Mythology Reimagined</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta name="description" content="Storms of Sid is an AI filmmaking studio bringing the timeless stories of Indian mythology to life through cinematic imagination.">
 
-        :root {
-            --bg: #08090d;
-            --accent: #a78bfa;
-            --white: #f5f3ff;
-            --muted: #858494;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-        body {
-            min-height: 100vh;
-            background: var(--bg);
-            color: var(--white);
-            font-family: 'DM Sans', sans-serif;
-            overflow: hidden;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* Background */
+:root {
+    --bg: #080a12;
+    --gold: #d6ad65;
+    --gold-light: #f4d49a;
+    --muted: #9997a1;
+    --white: #f5f0e7;
+}
 
-        .background {
-            position: fixed;
-            inset: 0;
-            overflow: hidden;
-            z-index: -2;
-            background-image:
-                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-            background-size: 55px 55px;
-        }
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
 
-        .orb {
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            filter: blur(130px);
-            opacity: .24;
-            animation: float 12s ease-in-out infinite alternate;
-        }
+/* Background atmosphere */
 
-        .orb.one {
-            background: #7547ff;
-            top: -250px;
-            left: -150px;
-        }
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
 
-        .orb.two {
-            background: #2848a9;
-            bottom: -300px;
-            right: -100px;
-            animation-delay: -5s;
-        }
+    background:
+        radial-gradient(ellipse at 50% 45%,
+        rgba(102, 66, 35, .20),
+        transparent 55%),
+        radial-gradient(ellipse at 50% 100%,
+        rgba(31, 47, 91, .30),
+        transparent 65%),
+        #080a12;
+}
 
-        @keyframes float {
-            from { transform: translate(0, 0); }
-            to { transform: translate(100px, 80px); }
-        }
+/* Celestial glow */
 
-        /* Layout */
+.glow {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: rgba(184, 125, 55, .10);
+    filter: blur(120px);
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+}
 
-        .container {
-            min-height: 100vh;
-            max-width: 1400px;
-            margin: auto;
-            padding: 35px 7%;
-            display: flex;
-            flex-direction: column;
-        }
+/* Mandala pattern */
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+.mandala {
+    position: absolute;
+    width: min(90vw, 850px);
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 21px;
-            font-weight: 700;
-            letter-spacing: -1px;
-        }
+    border-radius: 50%;
+    border: 1px solid rgba(214, 173, 101, .08);
 
-        .logo span {
-            color: var(--accent);
-        }
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            transparent 0deg 14deg,
+            rgba(214, 173, 101, .045) 14.2deg 14.5deg,
+            transparent 14.7deg 30deg
+        );
 
-        .status {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            color: #c4c1d1;
-            font-size: 12px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
+    opacity: .65;
+    animation: rotate 180s linear infinite;
+}
 
-        .dot {
-            width: 8px;
-            height: 8px;
-            background: #a78bfa;
-            border-radius: 50%;
-            box-shadow: 0 0 14px #a78bfa;
-            animation: pulse 1.8s infinite;
-        }
+.mandala::before,
+.mandala::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(214, 173, 101, .12);
+    border-radius: 50%;
+}
 
-        @keyframes pulse {
-            50% { opacity: .35; }
-        }
+.mandala::before {
+    inset: 12%;
+}
 
-        /* Main content */
+.mandala::after {
+    inset: 25%;
+    border-style: dashed;
+}
 
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 70px 0;
-        }
+@keyframes rotate {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
 
-        .eyebrow {
-            padding: 9px 17px;
-            border: 1px solid rgba(167,139,250,.25);
-            border-radius: 30px;
-            background: rgba(167,139,250,.07);
-            color: #c4b5fd;
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 35px;
-        }
+/* Particles */
 
-        h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(55px, 9vw, 115px);
-            font-weight: 600;
-            line-height: .98;
-            letter-spacing: -7px;
-            max-width: 950px;
-        }
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 
-        h1 .gradient {
-            background: linear-gradient(110deg, #fff 10%, #b9a4ff 50%, #7455d9 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
+    background-image:
+        radial-gradient(2px 2px at 15% 25%, #d6ad65 50%, transparent),
+        radial-gradient(2px 2px at 80% 20%, #e7c98f 50%, transparent),
+        radial-gradient(1px 1px at 25% 75%, #d6ad65 50%, transparent),
+        radial-gradient(2px 2px at 85% 70%, #d6ad65 50%, transparent),
+        radial-gradient(1px 1px at 65% 45%, #ffffff 50%, transparent),
+        radial-gradient(2px 2px at 40% 85%, #e7c98f 50%, transparent);
 
-        .description {
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.8;
-            max-width: 470px;
-            margin-top: 28px;
-        }
+    animation: twinkle 5s ease-in-out infinite alternate;
+}
 
-        /* Progress */
+@keyframes twinkle {
+    from { opacity: .3; }
+    to { opacity: .9; }
+}
 
-        .progress-card {
-            width: min(100%, 420px);
-            margin-top: 55px;
-            padding: 23px 25px;
-            border: 1px solid rgba(255,255,255,.09);
-            background: rgba(255,255,255,.035);
-            border-radius: 15px;
-            text-align: left;
-            backdrop-filter: blur(15px);
-        }
+/* Main layout */
 
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            font-size: 12px;
-            color: #aaa7ba;
-        }
+.container {
+    min-height: 100vh;
+    max-width: 1500px;
+    margin: auto;
+    padding: 35px 7%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
 
-        .progress-info strong {
-            color: #c4b5fd;
-            font-size: 13px;
-        }
+/* Header */
 
-        .progress-bar {
-            height: 4px;
-            width: 100%;
-            background: rgba(255,255,255,.1);
-            border-radius: 10px;
-            overflow: hidden;
-        }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .progress-fill {
-            height: 100%;
-            width: 68%;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #7553e8, #c4b5fd);
-            box-shadow: 0 0 15px #a78bfa;
-            animation: load 2s ease-out forwards;
-        }
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+}
 
-        @keyframes load {
-            from { width: 0; }
-            to { width: 68%; }
-        }
+.logo span {
+    color: #fff;
+}
 
-        .progress-note {
-            font-size: 11px;
-            color: #777487;
-            margin-top: 14px;
-        }
+.header-right {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
 
-        /* Footer */
+/* Hero */
 
-        footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 25px;
-            border-top: 1px solid rgba(255,255,255,.08);
-            color: #696777;
-            font-size: 12px;
-        }
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 100px 0;
+}
 
-        footer span {
-            color: #a78bfa;
-        }
+/* Ornament */
 
-        @media(max-width: 600px) {
-            .container {
-                padding: 25px 22px;
-            }
+.ornament {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 28px;
+    opacity: .85;
+}
 
-            h1 {
-                letter-spacing: -3px;
-                font-size: 60px;
-            }
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
 
-            .description {
-                font-size: 14px;
-            }
+/* Main heading */
 
-            .status {
-                font-size: 9px;
-            }
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(45px, 7.5vw, 100px);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: 2px;
+}
 
-            footer {
-                gap: 15px;
-                flex-direction: column;
-                text-align: center;
-            }
+h1 .gold {
+    background: linear-gradient(
+        110deg,
+        #f5e0b4,
+        #c18c43,
+        #f4d49a
+    );
 
-            .progress-card {
-                margin-top: 40px;
-            }
-        }
-    </style>
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    margin-top: 30px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(13px, 2vw, 17px);
+    letter-spacing: 3px;
+    color: #d4c4a6;
+}
+
+.description {
+    max-width: 540px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* Coming soon */
+
+.coming {
+    margin-top: 55px;
+    padding: 14px 28px;
+    border: 1px solid rgba(214, 173, 101, .35);
+    background: rgba(214, 173, 101, .06);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* Decorative divider */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 35px;
+    color: var(--gold);
+    opacity: .65;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* Footer */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(214, 173, 101, .15);
+    color: #777582;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* Entrance animations */
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: reveal 1.2s ease forwards;
+}
+
+.delay-1 { animation-delay: .2s; }
+.delay-2 { animation-delay: .5s; }
+.delay-3 { animation-delay: .8s; }
+.delay-4 { animation-delay: 1.1s; }
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+    .container {
+        padding: 25px 22px;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    .header-right {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    main {
+        padding: 90px 0;
+    }
+
+    h1 {
+        font-size: 48px;
+        letter-spacing: 0;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .mandala {
+        width: 130vw;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="background">
-        <div class="orb one"></div>
-        <div class="orb two"></div>
-    </div>
+<div class="background">
+    <div class="glow"></div>
+    <div class="mandala"></div>
+    <div class="particles"></div>
+</div>
 
-    <div class="container">
+<div class="container">
 
-        <header>
-            <div class="logo">STORMS<span>.</span></div>
+    <header class="fade-up">
+        <div class="logo">
+            STORMS<span> OF SID</span>
+        </div>
 
-            <div class="status">
-                <div class="dot"></div>
-                Currently building
-            </div>
-        </header>
+        <div class="header-right">
+            An AI Filmmaking Studio
+        </div>
+    </header>
 
-        <main>
+    <main>
 
-            <div class="eyebrow">
-                ✦ Something is taking shape
-            </div>
+        <div class="ornament fade-up delay-1">
+            ✦
+        </div>
 
-            <h1>
-                A little<br>
-                <span class="gradient">storm</span><br>
-                is coming.
-            </h1>
+        <div class="eyebrow fade-up delay-1">
+            Ancient Stories · New Realities
+        </div>
 
-            <p class="description">
-                We're working behind the scenes to build something
-                worth the wait. New ideas, fresh experiences and
-                something different are on their way.
-            </p>
+        <h1 class="fade-up delay-2">
+            Where Legends<br>
+            <span class="gold">Come Alive.</span>
+        </h1>
 
-            <div class="progress-card">
+        <div class="subtitle fade-up delay-2">
+            Indian Mythology. Reimagined.
+        </div>
 
-                <div class="progress-info">
-                    <span>Development progress</span>
-                    <strong>68%</strong>
-                </div>
+        <p class="description fade-up delay-3">
+            From timeless epics to forgotten legends,
+            we're bringing the extraordinary worlds of
+            Indian mythology to life through the power
+            of artificial intelligence and cinematic storytelling.
+        </p>
 
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
-                </div>
+        <div class="coming fade-up delay-4">
+            Something Epic Is Coming
+        </div>
 
-                <div class="progress-note">
-                    Currently under development. Stay tuned.
-                </div>
+        <div class="divider fade-up delay-4">
+            ✧
+        </div>
 
-            </div>
+    </main>
 
-        </main>
+    <footer>
+        <div>© 2026 <span>STORMS OF SID</span></div>
+        <div>Where imagination meets eternity.</div>
+    </footer>
 
-        <footer>
-            <div>© 2026 <span>Storms of Sid</span></div>
-            <div>Crafted with intention. Coming soon.</div>
-        </footer>
-
-    </div>
+</div>
 
 </body>
 </html>
