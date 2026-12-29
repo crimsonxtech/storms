@@ -13,7 +13,8 @@
     "start": "node server/index.js",
     "test": "node --test tests/*.test.js",
     "test:browser": "node tests/browser.js",
-    "inbox": "node server/inbox.js"
+    "inbox": "node server/inbox.js",
+    "git": "node scripts/git.js"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
