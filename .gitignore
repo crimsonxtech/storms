@@ -4,3 +4,31 @@ dist/
 .DS_Store
 *.sqlite*
 *.log
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs
+*.log
+
+# Local development
+.cache/
+
+# Cloudflare Wrangler
+.wrangler/
